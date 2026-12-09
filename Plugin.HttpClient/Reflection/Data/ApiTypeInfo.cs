@@ -42,11 +42,13 @@ namespace Plugin.HttpClient.Reflection.Data
 			{
 			case AlphaOmega.Debug.Cor.ELEMENT_TYPE.CLASS:
 				if(argument.Type.TypeDefOrRef.TableType == AlphaOmega.Debug.Cor.MetaTableType.TypeRef)
-					using(TypeRefReader typeReader = new TypeRefReader(argument.Type.TypeDefOrRef))
-						foreach(var prop in typeReader.TypeDef.GetProperties())
-						{
+				{
+					TypeRefReader typeReader = new TypeRefReader(argument.Type.TypeDefOrRef);
+					foreach(var prop in typeReader.TypeDef.GetProperties())
+					{
 
-						}
+					}
+				}
 				break;
 			}
 
